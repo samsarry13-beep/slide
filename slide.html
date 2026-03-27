@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Slider</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 300px;
+            height: 200px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2> Slider</h2>
+
+    <img id="pic" src="images (1).jpeg">
+
+    <br>
+
+    <button onclick="prev()">Prev</button>
+    <button onclick="next()">Next</button>
+
+    <script>
+        const images = [
+            "images (4).jpeg",
+            "images.jpeg",
+            "spooky-cool-shark-artwork-vector-44061637.avif"
+        ];
+
+        let i = 0;
+
+        function show() {
+            document.getElementById("pic").src = images[i];
+        }
+
+        function next() {
+            i++;
+            if (i >= images.length) i = 0;
+            show();
+        }
+
+        function prev() {
+            i--;
+            if (i < 0) i = images.length - 1;
+            show();
+        }
+    </script>
+
+</body>
+
+</html>
